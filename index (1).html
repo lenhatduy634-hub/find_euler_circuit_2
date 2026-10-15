@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Tìm chu trình Euler</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index(1).css" />
+    <script src="cytoscape.min.js"></script>
+    <script src="euler-algorithm.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell d-flex">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="rounded-3 my-2 ms-2">
+        <div class="p-3">
+          <h6 class="mb-3">Lưu và mở đồ thị</h6>
+          <button
+            id="saveOptionsBtn"
+            class="btn btn-primary btn-sm mb-2"
+            aria-expanded="false"
+            aria-controls="saveOptions"
+          >
+            Lưu đồ thị
+          </button>
+          <div id="saveOptions" class="save-options" hidden>
+            <button
+              id="saveJsonBtn"
+              class="btn btn-outline-primary btn-sm mb-2"
+            >
+              Lưu JSON
+            </button>
+            <button
+              id="exportPngBtn"
+              class="btn btn-outline-primary btn-sm mb-2"
+            >
+              Xuất PNG
+            </button>
+            <button
+              id="exportJpgBtn"
+              class="btn btn-outline-primary btn-sm mb-2"
+            >
+              Xuất JPG
+            </button>
+          </div>
+          <button
+            id="openJsonBtn"
+            class="btn btn-outline-secondary btn-sm mb-2"
+          >
+            📁 open
+          </button>
+          <input
+            type="file"
+            id="openJsonInput"
+            accept=".json"
+            style="display: none"
+          />
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="mainUI d-flex flex-column flex-grow-1 p-2 gap-2">
+        <button id="hamburgerBtn" class="rounded-3">&#9776;</button>
+
+        <div class="workspace-row flex-grow-1">
+          <div class="graph-column">
+            <div id="graphCanvas" class="rounded-3 h-100 w-100"></div>
+          </div>
+          <div class="input-column">
+            <div
+              id="input-panel"
+              class="rounded-3 h-100 p-3 d-flex flex-column"
+            >
+              <label class="mb-2" for="edge-input"
+                >Nhập cung (mỗi dòng: đỉnh1 đỉnh2)</label
+              >
+              <div class="edge-wrap flex-grow-1 mb-2">
+                <div id="line-numbers" aria-hidden="true">1</div>
+                <textarea
+                  id="edge-input"
+                  class="form-control"
+                  wrap="off"
+                  placeholder="1 2&#10;2 3&#10;3 1"
+                ></textarea>
+              </div>
+              <div id="edge-count" class="small mb-2">Số cung: 0</div>
+              <div class="input-actions">
+                <input
+                  id="edgeFileInput"
+                  type="file"
+                  class="form-control"
+                  accept=".txt,text/plain"
+                  aria-label="Chọn tệp danh sách cạnh"
+                />
+                <button id="applyEdgesBtn" class="btn btn-light w-100">Áp dụng</button>
+                <button id="runEulerBtn" class="btn btn-primary w-100">Chạy</button>
+                <button id="resetGraphBtn" class="btn btn-secondary w-100">Làm mới</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-row">
+          <div class="result-column">
+            <div class="result-panel rounded-3 h-100 p-3">
+              <h6 class="fw-bold">Kết quả</h6>
+              <pre id="resultOutput">Bấm "Chạy" để xem kết quả.</pre>
+            </div>
+          </div>
+          <div class="result-column">
+            <div class="result-panel rounded-3 h-100 p-3">
+              <h6 class="fw-bold">Mã giả thuật toán</h6>
+              <pre id="pseudocodeOutput">
+`HIERHOLZER(đồ thị G):
+  chọn đỉnh bắt đầu v
+  đưa v vào stack
+  while stack khác rỗng:
+    u = đỉnh trên cùng của stack
+    nếu u còn cạnh chưa dùng:
+      chọn 1 cạnh (u, w) chưa dùng
+      đánh dấu cạnh đó đã dùng
+      đưa w vào stack
+    ngược lại:
+      lấy u ra khỏi stack
+      thêm u vào đầu kết quả
+  trả về kết quả (đảo ngược thứ tự lấy ra)</pre
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
