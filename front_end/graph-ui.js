@@ -42,7 +42,9 @@ export function cleanEdgeInput() {
 
 // Chạy thuật toán và hiện các thành phần liên thông cùng lời giải Euler.
 export function displayResult() {
+  // Chuyển các đỉnh Cytoscape sang cấu trúc đầu vào của thuật toán.
   const vertices = cy.nodes().map((node) => ({ id: node.id() }));
+  // Chuyển các cạnh Cytoscape sang cấu trúc đầu vào của thuật toán.
   const edges = cy.edges().map((edge) => ({
     id: edge.id(),
     from: edge.data("source"),
@@ -78,6 +80,7 @@ export function displayResult() {
   cy.edges().removeClass("euler");
 }
 
+// Thay nội dung vùng kết quả bằng một thông báo ngắn.
 export function showMessage(message) {
   resultOutput.textContent = message;
 }
