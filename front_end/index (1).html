@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="index(1).css" />
     <script src="cytoscape.min.js"></script>
     <script src="euler-algorithm.js" defer></script>
-    <script src="main.js" defer></script>
+    <script type="module" src="main.js"></script>
   </head>
   <body>
     <div class="app-shell d-flex">
@@ -99,9 +99,15 @@
                   accept=".txt,text/plain"
                   aria-label="Chọn tệp danh sách cạnh"
                 />
-                <button id="applyEdgesBtn" class="btn btn-light w-100">Áp dụng</button>
-                <button id="runEulerBtn" class="btn btn-primary w-100">Chạy</button>
-                <button id="resetGraphBtn" class="btn btn-secondary w-100">Làm mới</button>
+                <button id="applyEdgesBtn" class="btn btn-light w-100">
+                  Áp dụng
+                </button>
+                <button id="runEulerBtn" class="btn btn-primary w-100">
+                  Chạy
+                </button>
+                <button id="resetGraphBtn" class="btn btn-secondary w-100">
+                  Làm mới
+                </button>
               </div>
             </div>
           </div>

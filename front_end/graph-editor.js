@@ -144,7 +144,7 @@ export function applyEdgeText() {
 
     if (parts.length !== 2) {
       alert(`Dòng ${index + 1} không hợp lệ. Mỗi dòng cần đúng hai đỉnh, ví dụ: A B.`);
-      return;
+      return false;
     }
 
     const from = parts[0];
@@ -238,6 +238,7 @@ export function applyEdgeText() {
 
   edgeInput.value = graphToEdgeText();
   updateLineNumbers();
+  return true;
 }
 
 export function resetGraph() {
