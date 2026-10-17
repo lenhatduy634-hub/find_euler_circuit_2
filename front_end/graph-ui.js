@@ -23,6 +23,40 @@ export function updateLineNumbers() {
   edgeCount.textContent = `Số cung: ${validEdgeCount}`;
 }
 
+// Xóa dòng trống thừa khi người dùng rời khỏi ô nhập, giữ nguyên các cạnh đã gõ.
+export function cleanEdgeInput() {
+  const lines = edgeInput.value.split(/\r?\n/);
+  const nonEmptyLines = [];
+
+  for (const line of lines) {
+    const trimmedLine = line.trim();
+
+    if (trimmedLine) {
+      nonEmptyLines.push(trimmedLine);
+    }
+  }
+
+  edgeInput.value = nonEmptyLines.join("\n");
+  updateLineNumbers();
+}
+
+// Xóa dòng trống thừa khi người dùng rời khỏi ô nhập, giữ nguyên các cạnh đã gõ.
+export function cleanEdgeInput() {
+  const lines = edgeInput.value.split(/\r?\n/);
+  const nonEmptyLines = [];
+
+  for (const line of lines) {
+    const trimmedLine = line.trim();
+
+    if (trimmedLine) {
+      nonEmptyLines.push(trimmedLine);
+    }
+  }
+
+  edgeInput.value = nonEmptyLines.join("\n");
+  updateLineNumbers();
+}
+
 // Chạy thuật toán và hiện các thành phần liên thông cùng lời giải Euler.
 export function displayResult() {
   const vertices = cy.nodes().map((node) => ({ id: node.id() }));

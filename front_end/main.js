@@ -5,7 +5,12 @@ import {
   resetGraph,
 } from "./graph-editor.js";
 import { exportJpg, exportPng, openJsonFile, saveJson } from "./graph-files.js";
-import { displayResult, showMessage, updateLineNumbers } from "./graph-ui.js";
+import {
+  cleanEdgeInput,
+  displayResult,
+  showMessage,
+  updateLineNumbers,
+} from "./graph-ui.js";
 
 const edgeInput = document.querySelector("#edge-input");
 const lineNumbers = document.querySelector("#line-numbers");
@@ -22,6 +27,7 @@ connectButton("#hamburgerBtn", () => {
 });
 
 edgeInput.addEventListener("input", updateLineNumbers);
+edgeInput.addEventListener("blur", cleanEdgeInput);
 edgeInput.addEventListener("scroll", () => {
   lineNumbers.scrollTop = edgeInput.scrollTop;
 });
