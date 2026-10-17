@@ -4,6 +4,7 @@ import { showMessage, updateLineNumbers } from "./graph-ui.js";
 
 const edgeInput = document.querySelector("#edge-input");
 
+// Tạo liên kết tạm để trình duyệt tải dữ liệu Blob thành tệp.
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -11,19 +12,23 @@ function downloadBlob(blob, filename) {
   link.download = filename;
   link.click();
 
+  // Thu hồi URL sau khi trình duyệt có thời gian bắt đầu tải tệp.
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// Thu thập đỉnh, cạnh và tọa độ rồi tải đồ thị xuống dưới dạng JSON.
 export function saveJson() {
   finishNodeEditor(true);
 
   const graph = {
     version: 1,
+    // Chuyển mỗi đỉnh Cytoscape thành dữ liệu có thể lưu trong JSON.
     vertices: cy.nodes().map((node) => ({
       id: node.id(),
       label: node.data("label"),
       position: node.position(),
     })),
+    // Chuyển mỗi cạnh Cytoscape thành dữ liệu có thể lưu trong JSON.
     edges: cy.edges().map((edge) => ({
       id: edge.id(),
       source: edge.data("source"),
@@ -36,9 +41,11 @@ export function saveJson() {
   downloadBlob(blob, "do-thi.json");
 }
 
+// Đọc, kiểm tra cấu trúc JSON rồi khôi phục đồ thị lên vùng vẽ.
 export function openJsonFile(file) {
   const reader = new FileReader();
 
+  // Chỉ thay đồ thị sau khi dữ liệu đã được đọc và kiểm tra hợp lệ.
   reader.onload = () => {
     try {
       const data = JSON.parse(reader.result);
@@ -95,6 +102,7 @@ export function openJsonFile(file) {
       cy.elements().remove();
       cy.add([...vertices, ...edges]);
 
+      // Nếu thiếu tọa độ ở bất kỳ đỉnh nào, yêu cầu Cytoscape tự bố trí lại.
       const hasMissingPosition = vertices.some((vertex) => !vertex.position);
       if (hasMissingPosition) {
         cy.layout({ name: "cose", animate: true, padding: 35 }).run();
@@ -111,6 +119,7 @@ export function openJsonFile(file) {
   reader.readAsText(file);
 }
 
+// Lấy ảnh PNG độ phân giải cao từ Cytoscape và tải xuống.
 export function exportPng() {
   finishNodeEditor(true);
 
@@ -121,10 +130,12 @@ export function exportPng() {
   link.click();
 }
 
+// Vẽ ảnh đồ thị lên nền trắng rồi mã hóa thành JPEG để tải xuống.
 export function exportJpg() {
   finishNodeEditor(true);
 
   const image = new Image();
+  // Chờ ảnh PNG tải xong rồi mới vẽ lên canvas.
   image.onload = () => {
     const canvas = document.createElement("canvas");
     canvas.width = image.width;
@@ -135,6 +146,7 @@ export function exportJpg() {
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0);
 
+    // Chuyển canvas sang Blob JPEG và tải nếu việc chuyển đổi thành công.
     canvas.toBlob((blob) => {
       if (blob) {
         downloadBlob(blob, "do-thi.jpg");
