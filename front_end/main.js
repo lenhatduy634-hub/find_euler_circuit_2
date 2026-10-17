@@ -1,4 +1,9 @@
-import { applyEdgeText, bindGraphEvents, resetGraph } from "./graph-editor.js";
+import {
+  applyEdgeText,
+  bindGraphEvents,
+  finishNodeEditor,
+  resetGraph,
+} from "./graph-editor.js";
 import { exportJpg, exportPng, openJsonFile, saveJson } from "./graph-files.js";
 import { displayResult, showMessage, updateLineNumbers } from "./graph-ui.js";
 
@@ -28,7 +33,10 @@ connectButton("#applyEdgesBtn", () => {
     showMessage("Đồ thị đã được cập nhật. Bấm “Chạy” để phân tích.");
   }
 });
-connectButton("#runEulerBtn", displayResult);
+connectButton("#runEulerBtn", () => {
+  finishNodeEditor(true);
+  displayResult();
+});
 connectButton("#resetGraphBtn", () => {
   resetGraph();
   showMessage("Đồ thị đã được làm mới. Bấm “Chạy” để xem kết quả.");
