@@ -20,10 +20,13 @@
 // Mỗi đỉnh trỏ tới danh sách các "lượt đi" (to, edgeId).
 // Lưu edgeId để khi duyệt qua rồi thì đánh dấu đã dùng (đồ thị vô hướng
 // nên 1 cạnh xuất hiện ở cả hai đầu, cần đánh dấu dùng chung theo edgeId).
+// Tạo danh sách láng giềng; mỗi cạnh vô hướng được ghi nhận ở cả hai đầu.
 function buildAdjacency(vertices, edges) {
   const adj = new Map();
+  // Tạo trước danh sách rỗng cho từng đỉnh.
   vertices.forEach((v) => adj.set(v.id, []));
 
+  // Thêm hai hướng đi để thuật toán duyệt đồ thị vô hướng.
   edges.forEach((e) => {
     if (!adj.has(e.from)) adj.set(e.from, []);
     if (!adj.has(e.to)) adj.set(e.to, []);
@@ -38,6 +41,7 @@ function buildAdjacency(vertices, edges) {
 // 2. Đếm số thành phần liên thông
 // ---------------------------------------------------------------
 // Đỉnh cô lập được tính thành một thành phần riêng khi includeIsolated bật.
+// Duyệt các đỉnh bằng ngăn xếp để đếm và gom nhóm thành phần liên thông.
 function countConnectedComponents(
   vertices,
   edges,
@@ -48,6 +52,7 @@ function countConnectedComponents(
   let componentCount = 0;
   const components = [];
 
+  // Chọn toàn bộ đỉnh hoặc chỉ các đỉnh có cạnh tùy theo tùy chọn.
   const targetVertices = includeIsolated
     ? vertices.map((v) => v.id)
     : vertices.filter((v) => adj.get(v.id).length > 0).map((v) => v.id);
@@ -84,6 +89,7 @@ function countConnectedComponents(
 //   và có ĐÚNG 0 hoặc 2 đỉnh bậc lẻ.
 //   (0 đỉnh bậc lẻ => thực ra vẫn là chu trình, nên "đường đi Euler
 //   nhưng không phải chu trình" chỉ xảy ra khi có đúng 2 đỉnh bậc lẻ)
+// Kiểm tra số đỉnh bậc lẻ và tính liên thông để xác định loại đường Euler.
 function analyzeEuler(vertices, edges) {
   if (edges.length === 0) {
     return {
@@ -96,8 +102,10 @@ function analyzeEuler(vertices, edges) {
 
   // Tính bậc từng đỉnh
   const degree = new Map();
+  // Gán cho mỗi đỉnh bậc bằng số cạnh kề với nó.
   vertices.forEach((v) => degree.set(v.id, (adj.get(v.id) || []).length));
 
+  // Lọc các đỉnh bậc lẻ rồi lấy ID của chúng.
   const oddVertices = [...degree.entries()]
     .filter(([, d]) => d % 2 !== 0)
     .map(([id]) => id);
@@ -145,6 +153,7 @@ function analyzeEuler(vertices, edges) {
 // ---------------------------------------------------------------
 // 4. Thuật toán Hierholzer - tìm chu trình/đường đi Euler cụ thể
 // ---------------------------------------------------------------
+// Dùng thuật toán Hierholzer để dựng đường đi hoặc chu trình qua mọi cạnh.
 function findEulerTrail(vertices, edges) {
   const analysis = analyzeEuler(vertices, edges);
   if (analysis.type === "none") {
@@ -161,6 +170,7 @@ function findEulerTrail(vertices, edges) {
   if (analysis.type === "path") {
     startVertex = analysis.oddVertices[0];
   } else {
+    // Với chu trình, bắt đầu ở đỉnh đầu tiên có cạnh kề.
     startVertex = vertices.find((v) => (adj.get(v.id) || []).length > 0).id;
   }
 
@@ -209,6 +219,7 @@ function findEulerTrail(vertices, edges) {
 // ---------------------------------------------------------------
 // 5. Hàm tổng hợp - dùng hàm này từ UI
 // ---------------------------------------------------------------
+// Ghép kết quả liên thông và kết quả Euler thành một kết quả cho giao diện.
 function solveGraph(graph) {
   const { vertices, edges } = graph;
   const { componentCount, components } = countConnectedComponents(
