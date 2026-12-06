@@ -154,7 +154,9 @@ export function applyEdgeText() {
     const parts = line.split(/\s+/);
 
     if (parts.length !== 2) {
-      alert(`Dòng ${index + 1} không hợp lệ. Mỗi dòng cần đúng hai đỉnh, ví dụ: A B.`);
+      alert(
+        `Dòng ${index + 1} không hợp lệ. Mỗi dòng cần đúng hai đỉnh, ví dụ: A B.`,
+      );
       return false;
     }
 

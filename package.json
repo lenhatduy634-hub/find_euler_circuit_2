@@ -1,0 +1,24 @@
+{
+  "name": "euler-graph-app",
+  "version": "1.0.0",
+  "description": "Ung dung ve do thi va tim chu trinh Euler",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lenhatduy634-hub/find_euler_circuit_2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/lenhatduy634-hub/find_euler_circuit_2/issues"
+  },
+  "homepage": "https://github.com/lenhatduy634-hub/find_euler_circuit_2#readme",
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}

@@ -1,8 +1,7 @@
 // Khởi tạo vùng vẽ và quy định cách hiển thị đỉnh, cạnh.
-const canvasElement = document.querySelector("#graphCanvas");
 
 export const cy = window.cytoscape({
-  container: canvasElement,
+  container: document.querySelector("#graphCanvas"),
   style: [
     {
       selector: "node",
